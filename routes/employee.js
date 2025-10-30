@@ -5,7 +5,7 @@ const router = express();
 
 import employees from "#db/employees";
 
-app.get("/employees", (req, res) => {
+app.use("/employees", (req, res) => {
   res.send(employees);
 });
 
