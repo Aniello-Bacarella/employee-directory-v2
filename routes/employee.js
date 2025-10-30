@@ -1,10 +1,9 @@
 import express from "express";
 import employees from "#db/employees";
-import { N } from "vitest/dist/chunks/reporters.d.CfRkRKN2.js";
 
 const router = express.Router();
 
-router.get("/employees", (req, res) => {
+router.get("/", (req, res) => {
   res.send(employees);
 });
 
