@@ -1,22 +1,21 @@
 import express from "express";
 import employees from "#db/employees";
+import { N } from "vitest/dist/chunks/reporters.d.CfRkRKN2.js";
 
-const router = express();
+const router = express.Router();
 
-import employees from "#db/employees";
-
-app.use("/employees", (req, res) => {
+router.get("/employees", (req, res) => {
   res.send(employees);
 });
 
 // Note: this middleware has to come first! Otherwise, Express will treat
 // "random" as the argument to the `id` parameter of /employees/:id.
-app.get("/employees/random", (req, res) => {
+router.get("/employees/random", (req, res) => {
   const randomIndex = Math.floor(Math.random() * employees.length);
   res.send(employees[randomIndex]);
 });
 
-app.get("/employees/:id", (req, res) => {
+router.get("/employees/:id", (req, res) => {
   const { id } = req.params;
 
   // req.params are always strings, so we need to convert `id` into a number
@@ -30,18 +29,22 @@ app.get("/employees/:id", (req, res) => {
   res.send(employee);
 });
 
-router.post("/employees", (req, res) => {
-  const { name, position } = req.body;
+let nextId = employees.length;
+
+router.post("/", (req, res) => {
+  const { name } = req.body;
 
   if (!name || typeof name !== "string") {
     return res.status(400).send("Invalid request, name is required");
   }
+
   const newEmployee = {
-    id: employees.length,
+    id: NextId++,
     name,
   };
 
   employees.push(newEmployee);
   res.status(201).send(newEmployee);
 });
+
 export default router;
