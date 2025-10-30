@@ -9,12 +9,18 @@ router.get("/", (req, res) => {
 
 // Note: this middleware has to come first! Otherwise, Express will treat
 // "random" as the argument to the `id` parameter of /employees/:id.
-router.get("/employees/random", (req, res) => {
+router.get("/random", (req, res) => {
   const randomIndex = Math.floor(Math.random() * employees.length);
-  res.send(employees[randomIndex]);
+  const employee = employees[randomIndex];
+
+  if (!employee || !employee.id || !employee.name) {
+    return res.status(500).send("Invalid employee data");
+  }
+
+  res.json(employees[randomIndex]);
 });
 
-router.get("/employees/:id", (req, res) => {
+router.get("/:id", (req, res) => {
   const { id } = req.params;
 
   // req.params are always strings, so we need to convert `id` into a number
@@ -25,12 +31,16 @@ router.get("/employees/:id", (req, res) => {
     return res.status(404).send("Employee not found");
   }
 
-  res.send(employee);
+  res.json(employee);
 });
 
-let nextId = employees.length;
+let nextId = employees.reduce((max, e) => Math.max(max, e.id), 0) + 1;
 
 router.post("/", (req, res) => {
+  if (!req.body || typeof req.body !== "object") {
+    return res.status(400).send("Invalid request, body is required");
+  }
+
   const { name } = req.body;
 
   if (!name || typeof name !== "string") {
@@ -38,12 +48,12 @@ router.post("/", (req, res) => {
   }
 
   const newEmployee = {
-    id: NextId++,
+    id: nextId++,
     name,
   };
 
   employees.push(newEmployee);
-  res.status(201).send(newEmployee);
+  res.status(201).json(newEmployee);
 });
 
 export default router;
