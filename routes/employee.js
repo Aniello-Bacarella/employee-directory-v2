@@ -1,9 +1,9 @@
 import express from "express";
-import employees from "#db/employees";
+import employees from "db/employees";
 
 const router = express();
 
-import employees from "#db/employees";
+import employees from "db/employees";
 
 app.get("/employees", (req, res) => {
   res.send(employees);
